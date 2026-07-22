@@ -1,0 +1,730 @@
+/* ========== RESET & BASE ========== */
+/* This removes default margins and makes sure everything fits nicely */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== COLOURS (like a palette) ========== */
+:root {
+  --green: #1A3C2B;
+  /* dark forest */
+  --lime: #B8F04A;
+  /* bright green */
+  --sand: #E8D9BB;
+  /* warm beige */
+  --charcoal: #2C2C2C;
+  /* almost black */
+  --offwhite: #F5F2EC;
+  /* soft cream */
+  --muted: #6B7B6E;
+  /* greyish green */
+}
+
+/* Smooth scrolling so jumps between sections feel nice */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--offwhite);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  /* no horizontal scroll */
+}
+
+/* ========== NAVIGATION (top bar) ========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 64px;
+  background: var(--green);
+}
+
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--lime);
+  letter-spacing: -0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--sand);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--lime);
+}
+
+/* ========== HERO (big first section) ========== */
+.hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  background: var(--green);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-left: 7%;
+  padding-right: 4%;
+  gap: 2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1.2rem;
+}
+
+.hero-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  color: var(--offwhite);
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+}
+
+.hero-headline span {
+  color: var(--lime);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--sand);
+  line-height: 1.65;
+  max-width: 480px;
+  margin-bottom: 2.4rem;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+.btn-lime {
+  background: var(--lime);
+  color: var(--green);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--sand);
+  border: 2px solid var(--sand);
+  margin-left: 1rem;
+}
+
+.btn-outline:hover {
+  background: var(--sand);
+  color: var(--green);
+}
+
+/* ========== CYCLE DIAGRAM (animated wheel) ========== */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.cycle-wrapper {
+  position: relative;
+  width: min(420px, 90vw);
+  aspect-ratio: 1;
+}
+
+.cycle-svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 28s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* If someone prefers less motion, stop the spin */
+@media (prefers-reduced-motion: reduce) {
+  .cycle-svg {
+    animation: none;
+  }
+}
+
+.cycle-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cycle-center-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--lime);
+  line-height: 1;
+}
+
+.cycle-center-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-top: 0.3rem;
+}
+
+/* ========== STATS BAR (3 numbers) ========== */
+.stats-bar {
+  background: var(--lime);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2.4rem 7%;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+
+.stat-desc {
+  font-size: 0.85rem;
+  color: var(--green);
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+/* ========== SECTION BASE (shared styles) ========== */
+section {
+  padding: 6rem 7%;
+}
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: var(--green);
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--green);
+  margin-bottom: 1rem;
+  max-width: 600px;
+}
+
+.section-body {
+  font-size: 1.02rem;
+  color: var(--muted);
+  line-height: 1.72;
+  max-width: 580px;
+}
+
+/* ========== PILLARS (4 cards) ========== */
+#pillars {
+  background: var(--offwhite);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.pillar-card {
+  background: #fff;
+  border-left: 4px solid var(--lime);
+  padding: 2rem 1.6rem;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+.pillar-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.pillar-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+
+.pillar-desc {
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ========== HOW IT WORKS (steps) ========== */
+#how {
+  background: var(--green);
+}
+
+#how .section-title {
+  color: var(--offwhite);
+}
+
+#how .section-body {
+  color: var(--sand);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.step {
+  padding: 2rem 1.4rem;
+  border: 1px solid rgba(184, 240, 74, .25);
+  position: relative;
+}
+
+.step-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: rgba(184, 240, 74, .2);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.step-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lime);
+  margin-bottom: 0.5rem;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--sand);
+  line-height: 1.6;
+}
+
+
+/* ========== SORTING GUIDE (colourful bins) ========== */
+#sort {
+  background: #fff;
+}
+
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+
+.bin-card {
+  border-radius: 8px;
+  padding: 1.8rem 1.2rem;
+  text-align: center;
+}
+
+.bin-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.bin-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.bin-items {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+.bin-lime {
+  background: #04ef9d;
+}
+
+
+/* ========== CALL TO ACTION ========== */
+#cta {
+  background: var(--lime);
+  text-align: center;
+  padding: 6rem 7%;
+}
+
+#cta .section-eyebrow {
+  color: var(--lime);
+  background: var(--green);
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+#cta .section-title {
+  color: var(--green);
+  max-width: 100%;
+}
+
+#cta .section-body {
+  color: var(--green);
+  margin: 0 auto 2.4rem;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-green {
+  background: var(--green);
+  color: var(--lime);
+}
+
+.btn-green:hover {
+  background: #0f2619;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: var(--charcoal);
+  padding: 3rem 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--lime);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.footer-links a:hover {
+  color: var(--lime);
+}
+
+.footer-dev {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.footer-dev a {
+  color: var(--lime);
+  text-decoration: none;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.footer-dev a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ========== RESPONSIVE (for phones & tablets) ========== */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 5rem 6% 4rem;
+  }
+
+  .hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .stats-bar {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* ==============================================================
+   ADDITIONS BELOW THIS LINE
+   ------------------------------------------------------------
+   Nothing above this comment was changed. These rules were
+   added only because they were missing pieces the HTML already
+   referenced (bin-green/bin-yellow had no colors defined) or
+   because they're needed by the login/dashboard/check-in/records
+   pages that link off of this homepage. No existing rule above
+   was edited or removed.
+   ============================================================== */
+
+.bin-green {
+  background: #DCEFD6;
+  border: 1px solid #B7DDAB;
+  border-radius: 8px;
+}
+.bin-yellow {
+  background: #FCEFC2;
+  border: 1px solid #EAD68C;
+  border-radius: 8px;
+}
+
+#toast-stack {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(340px, 90vw);
+}
+.toast {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: toastIn 0.3s ease both;
+}
+.toast.success { background: #3FA34D; }
+.toast.error { background: #D9534F; }
+.toast.info { background: var(--green); border: 1px solid rgba(184,240,74,0.4); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.toast.leaving { animation: toastOut 0.3s ease forwards; }
+@keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.spinner {
+  width: 34px; height: 34px;
+  border: 3px solid rgba(184, 240, 74, 0.25);
+  border-top-color: var(--lime);
+  border-radius: 50%;
+  animation: spin-loader 0.8s linear infinite;
+}
+@keyframes spin-loader { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.4rem;
+    gap: 1.2rem;
+  }
+}
+
+.nav-links .nav-cta {
+  border: 1.5px solid var(--lime);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* styles for the check-in result card (checkin.html has no
+   dedicated stylesheet in the file structure, so its styles
+   live here alongside the other additions) */
+.checkin-wrap {
+  min-height: 100vh;
+  padding: 120px 6% 4rem;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checkin-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.8rem 2.2rem;
+  text-align: center;
+}
+.checkin-icon { font-size: 3.4rem; margin-bottom: 1.2rem; }
+.checkin-status {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.checkin-status.success { color: var(--lime); }
+.checkin-status.error { color: #ff8a85; }
+.checkin-status.info { color: var(--sand); }
+.checkin-message {
+  font-size: 0.95rem;
+  color: var(--sand);
+  line-height: 1.65;
+  margin-bottom: 1.6rem;
+}
+.checkin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+  text-align: left;
+}
+.checkin-detail {
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+.checkin-detail-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+  opacity: 0.75;
+  margin-bottom: 0.25rem;
+}
+.checkin-detail-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  color: var(--offwhite);
+  font-size: 1.05rem;
+}
+.checkin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--sand);
+  font-size: 0.9rem;
+}
+.btn-block { display: block; width: 100%; text-align: center; }

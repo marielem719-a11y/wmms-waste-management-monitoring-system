@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section Login — WMMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+<div id="toast-stack"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">WMMS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="records.html">Records</a></li>
+  </ul>
+</nav>
+
+<main class="login-wrap">
+  <div class="login-card glass-card fade-in">
+    <p class="login-eyebrow">SECTION LOGIN</p>
+    <h1 class="login-title">Welcome back.</h1>
+    <p class="login-sub">Enter your section's account number as both the username and password.</p>
+
+    <form id="login-form" novalidate>
+      <label class="login-label" for="username">Username</label>
+      <input class="login-input" type="text" id="username" placeholder="e.g. 1002" autocomplete="username" inputmode="numeric" />
+
+      <label class="login-label" for="password">Password</label>
+      <input class="login-input" type="password" id="password" placeholder="Same as username" autocomplete="current-password" inputmode="numeric" />
+
+      <p id="login-error" class="login-error" hidden></p>
+
+      <button type="submit" class="btn btn-lime btn-block" id="login-btn">
+        <span id="login-btn-text">Log In</span>
+      </button>
+    </form>
+
+    <details class="login-help">
+      <summary>Which account do I use?</summary>
+      <div class="login-help-grid">
+        <div><strong>Grade 7</strong> Section A → <code>701</code> · Section B → <code>702</code> · Section C → <code>703</code></div>
+        <div><strong>Grade 8</strong> Section A → <code>801</code> · Section B → <code>802</code> · Section C → <code>803</code></div>
+        <div><strong>Grade 9</strong> Section A → <code>901</code> · Section B → <code>902</code> · Section C → <code>903</code></div>
+        <div><strong>Grade 10</strong> Section A → <code>1001</code> · Section B → <code>1002</code></div>
+        <div><strong>Grade 11</strong> Academic A → <code>1101</code> · Academic B → <code>1102</code> · Tech-Pro → <code>1103</code></div>
+        <div><strong>Grade 12</strong> STEM → <code>1201</code> · ABM → <code>1202</code> · HUMMS → <code>1203</code> · TVL → <code>1204</code></div>
+      </div>
+      <p class="login-help-note">Username and password are the same for every account.</p>
+    </details>
+  </div>
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

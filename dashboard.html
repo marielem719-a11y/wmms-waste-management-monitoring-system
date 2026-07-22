@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — WMMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div id="toast-stack"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">WMMS</a>
+  <ul class="nav-links">
+    <li><a href="records.html">Records</a></li>
+    <li><a href="#" id="logout-link" class="nav-cta">Logout</a></li>
+  </ul>
+</nav>
+
+<main class="dash-wrap">
+
+  <section class="dash-header fade-in">
+    <p class="dash-eyebrow">DASHBOARD</p>
+    <h1 class="dash-welcome">Welcome, <span id="dash-grade">Grade —</span> · Section <span id="dash-section">—</span></h1>
+    <div class="dash-clock glass-card">
+      <div class="dash-clock-block">
+        <div class="dash-clock-label">Today</div>
+        <div class="dash-clock-value" id="dash-date">—</div>
+      </div>
+      <div class="dash-clock-divider"></div>
+      <div class="dash-clock-block">
+        <div class="dash-clock-label">Current Time</div>
+        <div class="dash-clock-value" id="dash-time">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-actions">
+    <button class="action-card" id="open-qr-btn">
+      <span class="action-icon">📷</span>
+      <span class="action-title">Scan QR Code</span>
+      <span class="action-desc">Check in your section's waste disposal for today.</span>
+    </button>
+
+    <a class="action-card" href="records.html">
+      <span class="action-icon">📋</span>
+      <span class="action-title">View Waste Disposal Records</span>
+      <span class="action-desc">See every section's check-in history.</span>
+    </a>
+
+    <button class="action-card action-card-muted" id="logout-btn">
+      <span class="action-icon">🚪</span>
+      <span class="action-title">Logout</span>
+      <span class="action-desc">End this section's session on this device.</span>
+    </button>
+  </section>
+
+</main>
+
+<!-- ====== QR MODAL ====== -->
+<div class="modal-overlay" id="qr-modal" hidden>
+  <div class="modal-card glass-card fade-in">
+    <button class="modal-close" id="close-qr-btn" aria-label="Close">✕</button>
+    <p class="modal-eyebrow">CAMPUS CHECK-IN</p>
+    <h2 class="modal-title">Scan to check in</h2>
+    <p class="modal-sub">This QR code always points to the check-in page. Check-ins are only accepted between <strong>7:30 AM – 4:30 PM</strong>.</p>
+    <div class="qr-box" id="qr-box"></div>
+    <a href="checkin.html" class="btn btn-lime btn-block" id="simulate-scan-btn">Open Check-In Page</a>
+    <p class="modal-hint">On a phone, scanning the code opens this same check-in page.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Disposal Records — WMMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/records.css" />
+</head>
+<body>
+
+<div id="toast-stack"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">WMMS</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="login.html">Section Login</a></li>
+  </ul>
+</nav>
+
+<main class="records-wrap">
+  <div class="records-header fade-in">
+    <p class="records-eyebrow">PUBLIC RECORDS</p>
+    <h1 class="records-title">Waste Disposal Records</h1>
+    <p class="records-sub">Every section's check-in, newest first. Anyone can look this up — no login required.</p>
+  </div>
+
+  <div class="records-toolbar fade-in">
+    <div class="records-search">
+      <label for="search-grade">Search by Grade</label>
+      <input type="text" id="search-grade" placeholder="e.g. 10" inputmode="numeric" />
+    </div>
+    <div class="records-search">
+      <label for="search-section">Search by Section</label>
+      <input type="text" id="search-section" placeholder="e.g. 2" inputmode="numeric" />
+    </div>
+    <button class="btn btn-outline" id="clear-search-btn" style="border-color:var(--green);color:var(--green);margin-left:0;">Clear</button>
+  </div>
+
+  <div class="records-table-wrap fade-in">
+    <table class="records-table">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="records-body">
+        <!-- Rows injected by records.js -->
+      </tbody>
+    </table>
+    <p class="records-empty" id="records-empty" hidden>No check-in records match your search yet.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-brand">WMMS</div>
+  <div class="footer-copy">© 2026 WMMS Waste Management Monitoring System.</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="login.html">Section Login</a></li>
+  </ul>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/records.js"></script>
+</body>
+</html>

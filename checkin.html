@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check-In — WMMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="toast-stack"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">WMMS</a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="records.html">Records</a></li>
+  </ul>
+</nav>
+
+<main class="checkin-wrap">
+  <div class="checkin-card glass-card fade-in" id="checkin-card">
+    <!-- Filled in entirely by checkin.js once it finishes its checks -->
+    <div class="checkin-loading">
+      <div class="spinner"></div>
+      <p>Checking your section and the time window…</p>
+    </div>
+  </div>
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/checkin.js"></script>
+</body>
+</html>

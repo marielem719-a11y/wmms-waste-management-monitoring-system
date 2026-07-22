@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WMMS — Waste Management</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <!-- LINK TO SEPARATE CSS FILE -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="toast-stack"></div>
+
+<!-- ====== NAVIGATION ====== -->
+<nav>
+  <div class="nav-logo">WMMS</div>
+  <ul class="nav-links">
+    <li><a href="#pillars">About</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#sort">Sorting Guide</a></li>
+    <li><a href="#cta">Get Involved</a></li>
+    <li><a href="login.html">Section Login</a></li>
+    <li><a href="records.html">Records</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO SECTION ====== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">SUSTAINABLE CAMPUS</p>
+    <h1 class="hero-headline">Waste Management<br /><span>Monitoring</span><br />System.</h1>
+    <p class="hero-sub">Proper waste management protects ecosystems, reduces pollution, and conserves resources. Learn how every choice you make closes the loop.</p>
+    <div>
+      <a href="#how" class="btn btn-lime">How It Works</a>
+      <a href="#sort" class="btn btn-outline">Sorting Guide</a>
+    </div>
+  </div>
+
+  <!-- Animated cycle wheel -->
+  <div class="hero-visual">
+    <div class="cycle-wrapper">
+      <svg class="cycle-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="165" stroke="rgba(184,240,74,0.2)" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <path d="M200,35 A165,165 0 0,1 345,200" stroke="#B8F04A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M345,200 A165,165 0 0,1 200,365" stroke="rgba(184,240,74,.4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M200,365 A165,165 0 0,1 55,200" stroke="rgba(184,240,74,.2)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M55,200 A165,165 0 0,1 200,35" stroke="rgba(184,240,74,.1)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <polygon points="345,195 356,200 345,205" fill="#B8F04A"/>
+        <circle cx="200" cy="35"  r="22" fill="#1A3C2B" stroke="#B8F04A" stroke-width="2"/>
+        <circle cx="365" cy="200" r="22" fill="#1A3C2B" stroke="rgba(184,240,74,.5)" stroke-width="2"/>
+        <circle cx="200" cy="365" r="22" fill="#1A3C2B" stroke="rgba(184,240,74,.3)" stroke-width="2"/>
+        <circle cx="35"  cy="200" r="22" fill="#1A3C2B" stroke="rgba(184,240,74,.15)" stroke-width="2"/>
+        <text x="200" y="42" text-anchor="middle" font-size="18" fill="#B8F04A">♻</text>
+        <text x="365" y="207" text-anchor="middle" font-size="18" fill="rgba(184,240,74,.6)">🌱</text>
+        <text x="200" y="372" text-anchor="middle" font-size="18" fill="rgba(184,240,74,.4)">⚡</text>
+        <text x="35"  y="207" text-anchor="middle" font-size="18" fill="rgba(184,240,74,.2)">🏭</text>
+        <line x1="200" y1="57"  x2="200" y2="140" stroke="rgba(184,240,74,.12)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="343" y1="200" x2="260" y2="200" stroke="rgba(184,240,74,.12)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="200" y1="343" x2="200" y2="260" stroke="rgba(184,240,74,.12)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="57"  y1="200" x2="140" y2="200" stroke="rgba(184,240,74,.12)" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="200" cy="200" r="55" fill="#0F2619" stroke="rgba(184,240,74,.2)" stroke-width="1.5"/>
+      </svg>
+      <div class="cycle-center">
+        <div class="cycle-center-num"></div>
+        <div class="cycle-center-label" id="cycle-counter-label">Keeps the school clean</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS BAR ====== -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num"></div>
+    <div class="stat-desc">Helps the environment</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num"></div>
+    <div class="stat-desc">Protects public health</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num"></div>
+    <div class="stat-desc">Lets work together!</div>
+  </div>
+</div>
+
+<!-- ====== PILLARS SECTION ====== -->
+<section id="pillars">
+  <span class="section-eyebrow">Why It Matters</span>
+  <h2 class="section-title">The case for better waste management</h2>
+  <p class="section-body">Waste isn't just an eyesore — it drives climate change, contaminates water, and depletes finite resources. Tackling it is one of the highest-leverage environmental actions available to communities today.</p>
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <span class="pillar-icon">🌍</span>
+      <div class="pillar-title">Climate Impact</div>
+      <p class="pillar-desc">Landfills are among the largest sources of methane emissions. Diverting organic waste to composting can dramatically cut greenhouse gas output.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">💧</span>
+      <div class="pillar-title">Water Protection</div>
+      <p class="pillar-desc">Improper disposal leaches toxins into groundwater and rivers. Managed facilities and proper sorting prevent contamination before it starts.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">🏙️</span>
+      <div class="pillar-title">Community Health</div>
+      <p class="pillar-desc">Communities near unmanaged waste sites face higher rates of respiratory illness. Clean infrastructure protects public health across all income levels.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-icon">⚙️</span>
+      <div class="pillar-title">Resource Recovery</div>
+      <p class="pillar-desc">Recycled materials reduce the need to mine raw resources. Recycling turns trash into treasure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS SECTION ====== -->
+<section id="how">
+  <span class="section-eyebrow">The Process</span>
+  <h2 class="section-title">From your bin to a better world</h2>
+  <p class="section-body">Understanding what happens after you dispose of waste makes it easier to do it right. The journey has five key stages.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Healthy Planet</div>
+      <p class="step-desc">The ultimate goal is to thriving,cleaner air and green school campuses that run on sustainable in circular life cycles.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Sorting &amp; Segregation</div>
+      <p class="step-desc">Materials are separated by type — recyclables, organics, hazardous, and residual — using both manual and automated systems.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Processing</div>
+      <p class="step-desc">Sorting facilities,industrial compost heaps,and recycling hubs separate and breakdown the material streams into clean,raw manufacturing inputs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Campus Collection</div>
+      <p class="step-desc">Our school maintenance teams and local trucks transport separate bags of organized student waste to dedicated recovery hubs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-title">Classroom Choice</div>
+      <p class="step-desc">The vital point of origin.Your personal daily action of choosing the correct school bin for your waste starts the entire cycle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SORTING GUIDE SECTION ====== -->
+<section id="sort">
+  <span class="section-eyebrow">Quick Reference</span>
+  <h2 class="section-title">What goes where?</h2>
+  <p class="section-body">When in doubt, follow this guide.</p>
+  <div class="sort-grid">
+    <div class="bin-card bin-green">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">LEFTOVERS</div>
+      <div class="bin-items" style="color:#000000">(e.g..CHICKENBONES,
+        FOODSCRAPS,
+        FISHBONES,
+        UNEATEN FOODS,FRUIT CORES,etc.)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">BOTTLES</div>
+      <div class="bin-items" style="color:#000000">(EMPTY ANY REMAINING LIQUID FIRST)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">PAPERS</div>
+      <div class="bin-items" style="color:#000000">(e.g..SCRATCH SHEETES,OLD WORKSHEETS,etc.)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">TISSUE</div>
+      <div class="bin-items" style="color:#000000">(RESIDUAL)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">CARTON</div>
+      <div class="bin-items" style="color:#000000">(e.g..CARDBOARD,PAPER CUPS,BOX OF JUNGGLE JUICE,CHUCKIE,DUTCHMIL,etc.)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">STICKS</div>
+      <div class="bin-items" style="color:#000000">(e.g..WOODEN POPSICLE,BAMBOO STICKS,CRAFT STICKS,etc.)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">PLASTIC CUPS</div>
+      <div class="bin-items" style="color:#000000">(WITHOUT SAUCE)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">PLASTIC WRAPPERS</div>
+      <div class="bin-items" style="color:#000000">(e.g..CANDY WRAPPERS,BISCUIT WRAPPERS,PLASTIC FILM etc.INCLUDING CLOTH)</div>
+    </div>
+
+    <div class="bin-card bin-yellow">
+      <span class="bin-icon"></span>
+      <div class="bin-label" style="color:#000000">PLASTIC SPOONS AND FORKS</div>
+      <div class="bin-items" style="color:#000000">(SINGLE USE CAFETERIA UTENSILS)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CALL TO ACTION ====== -->
+<section id="cta">
+  <span class="section-eyebrow">Join the Movement</span>
+  <h2 class="section-title">Your School Campus needs you on board.</h2>
+  <p class="section-body">Waste management works when everyone participates. Share the guide, organise a local cleanup, or advocate for better infrastructure in our school community.</p>
+  <div class="cta-actions">
+    <a href="#sort" class="btn btn-green">Download the Guide</a>
+    <a href="#pillars" class="btn btn-outline" style="border-color:var(--green);color:var(--green);">Learn More</a>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-brand">WMMS</div>
+  <div class="footer-copy">© 2026 Waste Management Monitoring System. Building cleaner school campus.</div>
+  
+  <!-- DEVELOPER CREDIT -->
+  <div class="footer-dev">
+    Designed &amp; Developed by <a href="#" target="_blank">|Mariel E. Manuel|Xandria Shane B. Pacsi|Rhiana P. Ventura|
+    </a>
+  </div>
+  
+  <ul class="footer-links">
+    <li><a href="#pillars">About</a></li>
+    <li><a href="#sort">Sort Guide</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+</footer>
+
+<!-- ============================================================ -->
+<!-- ====== JAVASCRIPT (included here so you only need 2 files) ====== -->
+<!-- ============================================================ -->
+<script>
+  /* ==============================================================
+     JAVASCRIPT FOR WMMS — all the interactive stuff
+     ============================================================== */
+
+  /* ----- 1. ANIMATE THE COUNTER IN THE HERO -----
+     It counts up from 0% to 78% (diverted from landfill)
+     when the hero comes into view.
+     ------------------------------------------------- */
+  const counterEl = document.querySelector('.cycle-center-num');
+  const counterLabel = document.getElementById('cycle-counter-label');
+
+  // This function does the counting
+  function animateCounter() {
+    // Change the label text
+    
+    counterLabel.textContent = 'WMMS';
+    counterEl.textContent = 'WMMS';
+    return;
+
+    // This inner function runs step by step
+    function step() {
+      if (current < target) {
+        current++;
+        counterEl.textContent = current + '%';
+        requestAnimationFrame(step); // Keep going until we reach target
+      }
+    }
+
+    // Start the animation
+    requestAnimationFrame(step);
+  }
+
+  // Use IntersectionObserver to detect when the hero is visible
+  const heroSection = document.querySelector('.hero');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // If the hero is visible (at least 40% of it)
+      if (entries[0].isIntersecting) {
+        animateCounter();
+        observer.disconnect(); // Run only once
+      }
+    },
+    { threshold: 0.4 }
+  );
+  observer.observe(heroSection);
+
+  /* ----- 2. HIGHLIGHT NAV LINKS ON SCROLL -----
+     Changes the link colour to lime when you're on that section
+     ------------------------------------------------- */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let currentId = '';
+
+    // Check which section is currently in view
+    sections.forEach((section) => {
+      const top = section.offsetTop - 80;
+      if (window.scrollY >= top) {
+        currentId = section.id;
+      }
+    });
+
+    // Loop through nav links and highlight the active one
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href === '#' + currentId) {
+        link.style.color = 'var(--lime)';
+      } else {
+        link.style.color = ''; // Back to default (sand colour)
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

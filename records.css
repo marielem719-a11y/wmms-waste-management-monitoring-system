@@ -1,0 +1,135 @@
+/* ========== RECORDS PAGE ========== */
+.records-wrap {
+  min-height: 100vh;
+  padding: 120px 7% 4rem;
+  background: var(--offwhite);
+}
+
+.records-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.records-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 0.6rem;
+}
+
+.records-sub {
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 2.4rem;
+}
+
+/* ---- search toolbar ---- */
+.records-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.records-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.records-search label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.records-search input {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  background: #fff;
+  font-size: 0.95rem;
+  min-width: 150px;
+  transition: border-color 0.2s;
+}
+.records-search input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+/* ---- table ---- */
+.records-table-wrap {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.records-table thead th {
+  background: var(--green);
+  color: var(--lime);
+  text-align: left;
+  padding: 1rem 1.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.records-table tbody td {
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 0.92rem;
+  color: var(--charcoal);
+}
+
+.records-table tbody tr {
+  transition: background 0.15s;
+}
+.records-table tbody tr:hover { background: rgba(184, 240, 74, 0.08); }
+.records-table tbody tr:last-child td { border-bottom: none; }
+
+.records-empty {
+  padding: 2.4rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .records-table thead { display: none; }
+  .records-table, .records-table tbody, .records-table tr, .records-table td {
+    display: block;
+    width: 100%;
+  }
+  .records-table tr {
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .records-table td {
+    border: none;
+    padding: 0.25rem 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .records-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
